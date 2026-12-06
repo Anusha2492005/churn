@@ -6,12 +6,11 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
-
-df = pd.read_csv("set1_student_performance.csv").drop_duplicates().copy()
-df["result"] = df["result"].astype("string").str.strip().str.lower()
-df = df[df["result"].isin(["pass", "fail"])].copy()
-X = df.drop(columns=["result"])
-y = df["result"].astype(str)
+df = pd.read_csv("set2_telecom_churn.csv").drop_duplicates().copy()
+df["churn"] = df["churn"].astype("string").str.strip().str.lower()
+df = df[df["churn"].isin(["yes", "no"])].copy()
+X = df.drop(columns=["churn"])
+y = df["churn"].astype(str)
 
 if y.nunique() != 2 or y.value_counts().min() < 2:
     raise ValueError("Need at least two records in each class.")
